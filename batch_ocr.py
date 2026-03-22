@@ -26,7 +26,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-DEFAULT_SERVER = os.getenv("ONEOCR_URL", "http://65.108.199.82:8101")
+DEFAULT_SERVER = os.getenv("ONEOCR_URL", "")
 DEFAULT_DPI = int(os.getenv("DPI", "200"))
 
 
@@ -229,7 +229,7 @@ def main() -> None:
     )
     parser.add_argument(
         "-s", "--server", default=DEFAULT_SERVER,
-        help=f"OneOCR server URL (default: {DEFAULT_SERVER})",
+        help="OneOCR server URL (reads ONEOCR_URL from .env)",
     )
     parser.add_argument(
         "--dpi", type=int, default=DEFAULT_DPI,
@@ -246,6 +246,10 @@ def main() -> None:
         Path(args.output).resolve() if args.output else input_folder / "ocr_output"
     )
     output_folder.mkdir(parents=True, exist_ok=True)
+
+    if not args.server:
+        print("Error: ONEOCR_URL not set. Add it to .env or pass -s <url>")
+        sys.exit(1)
 
     # Health check
     if not check_server(args.server):
