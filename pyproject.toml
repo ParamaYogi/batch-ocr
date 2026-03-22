@@ -1,0 +1,17 @@
+[project]
+name = "batch-ocr"
+version = "0.1.0"
+description = "Batch PDF OCR client -- splits PDFs into pages, sends to OneOCR server, outputs Markdown and CSV"
+requires-python = ">=3.10"
+dependencies = [
+    "pymupdf>=1.27.2",
+    "requests>=2.32.5",
+    "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+batch-ocr = "batch_ocr:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
